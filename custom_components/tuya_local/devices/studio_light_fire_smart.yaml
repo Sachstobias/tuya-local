@@ -1,0 +1,50 @@
+name: Studio Light & Fire Smart (Elektrokamin)
+products:
+  - id: a9xvkrr8ycvdmduv
+    name: Studio Light & Fire Smart
+entities:
+  - entity: climate
+    name: Kamin
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            value: heat
+      - id: 2
+        type: integer
+        name: temperature
+        range:
+          min: 18
+          max: 35
+      - id: 3
+        type: integer
+        name: current_temperature
+  - entity: light
+    name: Flammenlicht
+    dps:
+      - id: 10
+        type: boolean
+        name: switch
+  - entity: select
+    name: Heizstufe
+    dps:
+      - id: 5
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: "0"
+          - dps_val: "1"
+            value: "1"
+          - dps_val: "2"
+            value: "2"
+  - entity: sensor
+    name: Countdown
+    dps:
+      - id: 12
+        type: integer
+        name: sensor
